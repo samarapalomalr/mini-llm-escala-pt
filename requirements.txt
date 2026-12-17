@@ -1,0 +1,8 @@
+# treino (o Kaggle já vem com torch e numpy)
+torch>=2.1
+tokenizers>=0.15
+datasets>=2.18
+# análise e testes
+numpy>=1.26
+scipy>=1.11
+pytest>=8

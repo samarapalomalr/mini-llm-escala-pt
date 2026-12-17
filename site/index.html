@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto maior, melhor? Leis de escala de um mini-LLM em português</title>
+  <meta name="description" content="Um estudo de leis de escala: modelos de linguagem de 300 mil a 85 milhões de parâmetros treinados do zero na Wikipédia em português, com curvas IsoFLOP e o ajuste L(N, D).">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="col">
+      <div class="kicker">Estudo de leis de escala · modelos de linguagem</div>
+      <h1>Quanto maior, melhor?</h1>
+      <p class="dek">Treinei do zero uma família de modelos de linguagem em português, de <span id="hSmall">300 mil</span> a <span id="hBig">85 milhões</span> de parâmetros, para medir como a qualidade cresce com o tamanho do modelo e com a quantidade de texto, e qual é a melhor forma de gastar um orçamento fixo de computação.</p>
+      <div class="byline">
+        <span><b>Samara Paloma</b> · Ciência da Computação, UFOP</span>
+        <span id="genDate"></span>
+        <a href="https://github.com/samarapalomalr/mini-llm-escala-pt" target="_blank" rel="noopener">código no GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="col">
+    <div class="banner" id="simBanner" hidden>
+      <b>Dados simulados.</b> Os gráficos abaixo usam resultados gerados por uma lei conhecida, só para demonstrar a página. Os números reais aparecem aqui assim que os treinos terminarem.
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section>
+      <h2><span class="num">1</span> A pergunta</h2>
+      <p>Treinar um modelo de linguagem custa computação, medida em FLOPs (operações de ponto flutuante). Com um orçamento fixo, dá para treinar um modelo grande com pouco texto ou um modelo pequeno com muito texto. Qual escolha dá o melhor modelo?</p>
+      <p>Em 2020, Kaplan e colegas (OpenAI) mostraram que a perda de um modelo de linguagem cai como uma <b>lei de potência</b> do tamanho, dos dados e da computação. Em 2022, o estudo <i>Chinchilla</i> (DeepMind) refez as contas e concluiu que tamanho e dados devem crescer <b>na mesma proporção</b>: cerca de 20 tokens de texto por parâmetro. Aqui eu repito esse experimento em miniatura, em <b>português</b>, com GPUs gratuitas.</p>
+    </section>
+
+    <figure class="fig" id="fig1">
+      <figcaption><span class="fnum">Figura 1</span> Perda de validação ao longo do treino de todos os modelos, em função da computação gasta. A linha preta é a <b>fronteira eficiente</b>: a menor perda já atingida para cada quantidade de FLOPs.</figcaption>
+      <div class="plot"><canvas id="cv1" aria-label="Curvas de treino"></canvas></div>
+      <div class="legend" id="lg1"></div>
+    </figure>
+
+    <section>
+      <h2><span class="num">2</span> Curvas IsoFLOP</h2>
+      <p>Para cada orçamento de computação, treinei de 3 a 5 tamanhos de modelo gastando <b>exatamente</b> os mesmos FLOPs. Modelos pequenos demais não têm capacidade; modelos grandes demais veem texto de menos. No meio fica um ótimo: o fundo de cada “vale”.</p>
+    </section>
+
+    <figure class="fig" id="fig2">
+      <figcaption><span class="fnum">Figura 2</span> Perda final em função do tamanho do modelo, com o mesmo orçamento em cada cor. As curvas são parábolas ajustadas em log N; as estrelas marcam o tamanho ótimo.</figcaption>
+      <div class="plot"><canvas id="cv2" aria-label="Curvas IsoFLOP"></canvas></div>
+      <div class="legend" id="lg2"></div>
+    </figure>
+
+    <figure class="fig" id="fig3">
+      <figcaption><span class="fnum">Figura 3</span> Como o tamanho ótimo (N) e a quantidade ótima de tokens (D) crescem com a computação. A linha tracejada é a inclinação de Chinchilla (0,5).</figcaption>
+      <div class="twin">
+        <div class="plot"><canvas id="cv3a" aria-label="N ótimo por computação"></canvas></div>
+        <div class="plot"><canvas id="cv3b" aria-label="D ótimo por computação"></canvas></div>
+      </div>
+      <div class="result-strip" id="laws"></div>
+    </figure>
+
+    <section>
+      <h2><span class="num">3</span> Uma fórmula para a perda</h2>
+      <p>Também ajustei, com todos os treinos ao mesmo tempo, a forma usada no artigo do Chinchilla:</p>
+      <div class="equation" id="eq3">L(N, D) = E + A / N<sup>α</sup> + B / D<sup>β</sup></div>
+      <p><b>E</b> é a perda irredutível (a entropia do próprio texto), o termo em N é o que falta por o modelo ser pequeno e o termo em D é o que falta por ele ter visto pouco texto. Com a fórmula, dá para prever o melhor modelo para qualquer orçamento. Experimente:</p>
+    </section>
+
+    <figure class="fig calc" id="fig4">
+      <figcaption><span class="fnum">Figura 4</span> Mapa da perda prevista por L(N, D). As linhas finas são orçamentos de computação constantes; a linha dourada liga os pontos ótimos.</figcaption>
+      <div class="calc-grid">
+        <div class="plot square"><canvas id="cv4" aria-label="Mapa da perda prevista"></canvas></div>
+        <div class="calc-panel">
+          <label for="budget">Orçamento de computação <output id="budgetOut"></output></label>
+          <input type="range" id="budget" min="15" max="21" step="0.01" value="18">
+          <div class="cards">
+            <div><span>Tamanho ótimo</span><b id="cN"></b></div>
+            <div><span>Tokens de treino</span><b id="cD"></b></div>
+            <div><span>Tokens por parâmetro</span><b id="cR"></b></div>
+            <div><span>Perda prevista</span><b id="cL"></b></div>
+          </div>
+          <p class="note" id="cT"></p>
+        </div>
+      </div>
+    </figure>
+
+    <section>
+      <h2><span class="num">4</span> O tokenizador importa</h2>
+      <p>Antes de treinar, o texto vira <b>tokens</b>. Treinei um tokenizador BPE de 8.192 tokens só com textos em português e comparei com o do GPT-2, que tem 50 mil tokens mas aprendeu com textos em inglês.</p>
+    </section>
+
+    <figure class="fig" id="fig5">
+      <figcaption><span class="fnum">Figura 5</span> Como cada tokenizador corta as mesmas frases. Cada caixa é um token.</figcaption>
+      <div id="tok"></div>
+    </figure>
+
+    <section>
+      <h2><span class="num">5</span> O que cada modelo escreve</h2>
+      <p>Números de perda são abstratos. Abaixo, os modelos do maior orçamento continuam a mesma frase. Repare como o texto vai ficando mais coerente conforme o modelo cresce.</p>
+    </section>
+
+    <figure class="fig" id="fig6">
+      <div class="chips" id="prompts"></div>
+      <div id="samples"></div>
+    </figure>
+
+    <section>
+      <h2><span class="num">6</span> Método</h2>
+      <ul class="method">
+        <li><b>Dados:</b> Wikipédia em português (dump de novembro de 2023, ~1,1 milhão de artigos), com artigos de validação separados.</li>
+        <li><b>Modelos:</b> transformers só-decodificadores no estilo LLaMA (RMSNorm, RoPE, SwiGLU, embeddings amarrados), contexto de 512 tokens, de 3 a 12 camadas.</li>
+        <li><b>Treino:</b> AdamW, aquecimento linear e decaimento cosseno até 10% <b>no fim de cada treino</b> (ponto central do Chinchilla), lotes de 32.768 tokens, precisão mista, GPUs T4 do Kaggle.</li>
+        <li><b>Computação:</b> FLOPs por token = 3 × (2·N + 2·d·V + 2·camadas·contexto·d), contando a projeção no vocabulário e a atenção, que pesam muito em modelos pequenos.</li>
+        <li><b>Ajustes:</b> parábolas IsoFLOP em log N (abordagem 2) e L(N, D) com perda de Huber sobre log L e várias inicializações (abordagem 3). Intervalos de confiança por bootstrap.</li>
+      </ul>
+      <h3>Limitações</h3>
+      <p>Os modelos são pequenos (até 85 milhões de parâmetros) e a faixa de computação cobre duas ordens de grandeza, então os expoentes têm incerteza grande. Nesse tamanho, embeddings e atenção são uma fração relevante dos FLOPs, o que desloca o ótimo em relação ao Chinchilla. Nos maiores orçamentos o texto da Wikipédia se repete algumas vezes, o que tende a piorar um pouco a perda.</p>
+      <h3>Referências</h3>
+      <ol class="refs">
+        <li>J. Kaplan et al. <i>Scaling Laws for Neural Language Models</i>. arXiv:2001.08361 (2020).</li>
+        <li>J. Hoffmann et al. <i>Training Compute-Optimal Large Language Models</i> (Chinchilla). NeurIPS (2022).</li>
+        <li>N. Muennighoff et al. <i>Scaling Data-Constrained Language Models</i>. NeurIPS (2023).</li>
+        <li>H. Touvron et al. <i>LLaMA: Open and Efficient Foundation Language Models</i>. arXiv:2302.13971 (2023).</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="col foot">
+    Feito por <a href="https://github.com/samarapalomalr" target="_blank" rel="noopener">Samara Paloma</a> · <a href="https://data-ai-portfolio-425i.vercel.app" target="_blank" rel="noopener">portfólio</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
