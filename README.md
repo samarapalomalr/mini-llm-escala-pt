@@ -1,6 +1,6 @@
 # 📈 Quanto maior, melhor? Leis de escala de um mini-LLM em português
 
-> Treinei do zero uma família de modelos de linguagem em português, de 330 mil a 85 milhões de parâmetros, para medir como a perda cai com o tamanho do modelo, com os dados e com a computação, e qual é a melhor forma de gastar um orçamento fixo de FLOPs. É uma versão em miniatura do estudo **Chinchilla** (DeepMind, 2022), rodada em GPUs gratuitas do Kaggle.
+> Treinei do zero uma família de modelos de linguagem em português, de 1 a 55 milhões de parâmetros (19 treinos), para medir como a perda cai com o tamanho do modelo, com os dados e com a computação, e qual é a melhor forma de gastar um orçamento fixo de FLOPs. É uma versão em miniatura do estudo **Chinchilla** (DeepMind, 2022), rodada em GPUs gratuitas do Kaggle.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
@@ -25,11 +25,26 @@ Este projeto mede esses expoentes em português, com modelos pequenos o bastante
 |---|---|
 | **Dados** | Wikipédia em português (`wikimedia/wikipedia`, dump 20231101.pt), artigos de validação separados |
 | **Tokenizador** | BPE em nível de byte com 8.192 tokens, treinado em português (comparado com o GPT-2) |
-| **Modelos** | 9 tamanhos, de 0,33 M a 85 M de parâmetros sem embeddings; transformer estilo LLaMA (RMSNorm, RoPE, SwiGLU, embeddings amarrados), contexto 512 |
+| **Modelos** | 8 formas usadas (3 a 10 camadas), de 1,1 M a 55 M de parâmetros no total (0,33 M a 50 M sem embeddings); transformer estilo LLaMA (RMSNorm, RoPE, SwiGLU, embeddings amarrados), contexto 512 |
 | **Orçamentos** | 10¹⁵, 3·10¹⁵, 10¹⁶, 3·10¹⁶ (fase `base`) e 10¹⁷ FLOPs (fase `extra`), com 3 a 5 tamanhos por orçamento |
 | **Treino** | AdamW (β = 0,9/0,95, wd 0,1), aquecimento + cosseno até 10% **ajustado ao fim de cada treino**, lote de 32.768 tokens, precisão mista |
 | **FLOPs** | 3 × (2N + 2dV + 2·L·ctx·d) por token: inclui a projeção no vocabulário e a atenção, que pesam muito em modelos pequenos |
 | **Ajustes** | **Abordagem 2:** parábolas IsoFLOP em log N → N_opt(C), D_opt(C), com IC 95% por bootstrap. **Abordagem 3:** L(N, D) = E + A/N^α + B/D^β com perda de Huber sobre log L e busca em grade de inicializações |
+
+## Resultados
+
+19 treinos nos orçamentos de 10¹⁵ a 3·10¹⁶ FLOPs, ~9,5 h de GPU T4 no Kaggle. Melhor modelo: `C3e16_m` (perda 2,85; 1,16 bit por byte).
+
+| | Este estudo | Chinchilla | Kaplan |
+|---|---|---|---|
+| N_opt ∝ C^a, contando **todos** os parâmetros | **a = 0,62** (IC 95%: 0,54–0,67) | 0,49 | |
+| N_opt ∝ C^a, **sem** embeddings | **a = 0,79** (IC 95%: 0,64–0,90) | | 0,73 |
+| D_opt ∝ C^b | b = 0,40 (IC 95%: 0,34–0,47) | 0,51 | |
+| Tokens por parâmetro no ótimo | 30 → 13 | ≈ 20 | |
+
+- **Kaplan × Chinchilla em miniatura:** com os mesmos treinos, contar ou não os embeddings muda o expoente de um valor próximo ao de Kaplan para um mais próximo do Chinchilla, como explicam Pearce & Song (2024). O que sobra de diferença é compatível com Porian et al. (2024): a taxa de aprendizado aqui não foi ajustada para cada tamanho.
+- **Tokenizador:** o BPE treinado em português usa 1,71 token por palavra, contra 2,17 do GPT-2 (≈ 21% menos tokens para o mesmo texto).
+- **Limitações:** só 1,5 ordem de grandeza de computação; no ajuste L(N, D) o termo dos dados (β ≈ 0,87) ficou pouco determinado.
 
 ## Como rodar
 
@@ -92,6 +107,8 @@ Na Vercel: **Add New → Project**, importe o repositório e defina **Root Direc
 - J. Hoffmann et al. *Training Compute-Optimal Large Language Models*. NeurIPS (2022).
 - N. Muennighoff et al. *Scaling Data-Constrained Language Models*. NeurIPS (2023).
 - H. Touvron et al. *LLaMA: Open and Efficient Foundation Language Models*. arXiv:2302.13971 (2023).
+- T. Pearce e J. Song. *Reconciling Kaplan and Chinchilla Scaling Laws*. TMLR (2024). arXiv:2406.12907
+- T. Porian et al. *Resolving Discrepancies in Compute-Optimal Scaling of Language Models*. NeurIPS (2024). arXiv:2406.19146
 
 ## Autora
 

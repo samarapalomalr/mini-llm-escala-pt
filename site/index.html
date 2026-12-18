@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quanto maior, melhor? Leis de escala de um mini-LLM em português</title>
-  <meta name="description" content="Um estudo de leis de escala: modelos de linguagem de 300 mil a 85 milhões de parâmetros treinados do zero na Wikipédia em português, com curvas IsoFLOP e o ajuste L(N, D).">
+  <meta name="description" content="Um estudo de leis de escala: 19 modelos de linguagem de 1 a 55 milhões de parâmetros treinados do zero na Wikipédia em português, com curvas IsoFLOP, o ajuste L(N, D) e a discordância entre Kaplan e Chinchilla.">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -14,7 +14,7 @@
     <div class="col">
       <div class="kicker">Estudo de leis de escala · modelos de linguagem</div>
       <h1>Quanto maior, melhor?</h1>
-      <p class="dek">Treinei do zero uma família de modelos de linguagem em português, de <span id="hSmall">300 mil</span> a <span id="hBig">85 milhões</span> de parâmetros, para medir como a qualidade cresce com o tamanho do modelo e com a quantidade de texto, e qual é a melhor forma de gastar um orçamento fixo de computação.</p>
+      <p class="dek">Treinei do zero <span id="hRuns">19</span> modelos de linguagem em português, de <span id="hSmall">1 milhão</span> a <span id="hBig">55 milhões</span> de parâmetros, para medir como a qualidade cresce com o tamanho do modelo e com a quantidade de texto, e qual é a melhor forma de gastar um orçamento fixo de computação.</p>
       <div class="byline">
         <span><b>Samara Paloma</b> · Ciência da Computação, UFOP</span>
         <span id="genDate"></span>
@@ -48,7 +48,7 @@
     </section>
 
     <figure class="fig" id="fig2">
-      <figcaption><span class="fnum">Figura 2</span> Perda final em função do tamanho do modelo, com o mesmo orçamento em cada cor. As curvas são parábolas ajustadas em log N; as estrelas marcam o tamanho ótimo.</figcaption>
+      <figcaption><span class="fnum">Figura 2</span> Perda final em função do tamanho do modelo (total de parâmetros), com o mesmo orçamento em cada cor. As curvas são parábolas ajustadas em log N; as estrelas marcam o tamanho ótimo.</figcaption>
       <div class="plot"><canvas id="cv2" aria-label="Curvas IsoFLOP"></canvas></div>
       <div class="legend" id="lg2"></div>
     </figure>
@@ -63,19 +63,32 @@
     </figure>
 
     <section>
-      <h2><span class="num">3</span> Uma fórmula para a perda</h2>
+      <h2><span class="num">3</span> Kaplan ou Chinchilla? Depende de como se conta</h2>
+      <p>Os dois estudos clássicos discordam: para Kaplan (2020), o tamanho ótimo cresce como C<sup>0,73</sup>, quase tudo do orçamento iria para o modelo. Para o Chinchilla (2022), cresce como C<sup>0,50</sup>, e modelo e dados crescem juntos. A diferença mudou a forma de treinar LLMs: o GPT-3 seguiu Kaplan; os modelos depois de 2022 seguem o Chinchilla.</p>
+      <p>Pearce &amp; Song (2024) mostraram que boa parte da discordância vem de um detalhe: Kaplan contou só os parâmetros <b>fora dos embeddings</b>, e em modelos pequenos os embeddings são uma fração enorme do total. Como os meus modelos são pequenos, dá para testar isso com os meus próprios dados: é o mesmo conjunto de treinos, ajustado das duas formas.</p>
+    </section>
+
+    <figure class="fig" id="figK">
+      <figcaption><span class="fnum">Figura 4</span> Tamanho ótimo por orçamento contando o <b>total</b> de parâmetros (vermelho) e só os parâmetros <b>sem embeddings</b> (cinza), com as inclinações de Kaplan (0,73, pontilhada) e do Chinchilla (0,50, tracejada) como referência.</figcaption>
+      <div class="plot"><canvas id="cvK" aria-label="Kaplan × Chinchilla"></canvas></div>
+      <div class="result-strip" id="kap"></div>
+      <p class="note" id="kapNote" style="margin:14px 0 0"></p>
+    </figure>
+
+    <section>
+      <h2><span class="num">4</span> Uma fórmula para a perda</h2>
       <p>Também ajustei, com todos os treinos ao mesmo tempo, a forma usada no artigo do Chinchilla:</p>
       <div class="equation" id="eq3">L(N, D) = E + A / N<sup>α</sup> + B / D<sup>β</sup></div>
       <p><b>E</b> é a perda irredutível (a entropia do próprio texto), o termo em N é o que falta por o modelo ser pequeno e o termo em D é o que falta por ele ter visto pouco texto. Com a fórmula, dá para prever o melhor modelo para qualquer orçamento. Experimente:</p>
     </section>
 
     <figure class="fig calc" id="fig4">
-      <figcaption><span class="fnum">Figura 4</span> Mapa da perda prevista por L(N, D). As linhas finas são orçamentos de computação constantes; a linha dourada liga os pontos ótimos.</figcaption>
+      <figcaption><span class="fnum">Figura 5</span> Mapa da perda prevista por L(N, D). As linhas finas são orçamentos de computação constantes; a linha dourada liga os pontos ótimos.</figcaption>
       <div class="calc-grid">
         <div class="plot square"><canvas id="cv4" aria-label="Mapa da perda prevista"></canvas></div>
         <div class="calc-panel">
           <label for="budget">Orçamento de computação <output id="budgetOut"></output></label>
-          <input type="range" id="budget" min="15" max="21" step="0.01" value="18">
+          <input type="range" id="budget" min="14" max="18" step="0.01" value="16.5">
           <div class="cards">
             <div><span>Tamanho ótimo</span><b id="cN"></b></div>
             <div><span>Tokens de treino</span><b id="cD"></b></div>
@@ -88,18 +101,18 @@
     </figure>
 
     <section>
-      <h2><span class="num">4</span> O tokenizador importa</h2>
+      <h2><span class="num">5</span> O tokenizador importa</h2>
       <p>Antes de treinar, o texto vira <b>tokens</b>. Treinei um tokenizador BPE de 8.192 tokens só com textos em português e comparei com o do GPT-2, que tem 50 mil tokens mas aprendeu com textos em inglês.</p>
     </section>
 
     <figure class="fig" id="fig5">
-      <figcaption><span class="fnum">Figura 5</span> Como cada tokenizador corta as mesmas frases. Cada caixa é um token.</figcaption>
+      <figcaption><span class="fnum">Figura 6</span> Como cada tokenizador corta as mesmas frases. Cada caixa é um token.</figcaption>
       <div id="tok"></div>
     </figure>
 
     <section>
-      <h2><span class="num">5</span> O que cada modelo escreve</h2>
-      <p>Números de perda são abstratos. Abaixo, os modelos do maior orçamento continuam a mesma frase. Repare como o texto vai ficando mais coerente conforme o modelo cresce.</p>
+      <h2><span class="num">6</span> O que cada modelo escreve</h2>
+      <p>Números de perda são abstratos. Abaixo, os cinco modelos do maior orçamento (3 × 10¹⁶ FLOPs) continuam a mesma frase. Os textos são gerados com amostragem (temperatura 0,8), sem nenhuma escolha manual. Repare que até os melhores escrevem no tom de um verbete ("Ver também", datas, universidades), mas inventam fatos e teoremas com confiança e repetem expressões, sinal de que o estilo é aprendido bem antes do conteúdo.</p>
     </section>
 
     <figure class="fig" id="fig6">
@@ -108,22 +121,24 @@
     </figure>
 
     <section>
-      <h2><span class="num">6</span> Método</h2>
+      <h2><span class="num">7</span> Método</h2>
       <ul class="method">
         <li><b>Dados:</b> Wikipédia em português (dump de novembro de 2023, ~1,1 milhão de artigos), com artigos de validação separados.</li>
-        <li><b>Modelos:</b> transformers só-decodificadores no estilo LLaMA (RMSNorm, RoPE, SwiGLU, embeddings amarrados), contexto de 512 tokens, de 3 a 12 camadas.</li>
+        <li><b>Modelos:</b> transformers só-decodificadores no estilo LLaMA (RMSNorm, RoPE, SwiGLU, embeddings amarrados), contexto de 512 tokens, de 3 a 10 camadas e de 1,1 a 55 milhões de parâmetros no total. 19 treinos em 4 orçamentos, ~9,5 horas de GPU T4.</li>
         <li><b>Treino:</b> AdamW, aquecimento linear e decaimento cosseno até 10% <b>no fim de cada treino</b> (ponto central do Chinchilla), lotes de 32.768 tokens, precisão mista, GPUs T4 do Kaggle.</li>
         <li><b>Computação:</b> FLOPs por token = 3 × (2·N + 2·d·V + 2·camadas·contexto·d), contando a projeção no vocabulário e a atenção, que pesam muito em modelos pequenos.</li>
-        <li><b>Ajustes:</b> parábolas IsoFLOP em log N (abordagem 2) e L(N, D) com perda de Huber sobre log L e várias inicializações (abordagem 3). Intervalos de confiança por bootstrap.</li>
+        <li><b>Ajustes:</b> parábolas IsoFLOP em log N (abordagem 2) e L(N, D) com perda de Huber sobre log L e várias inicializações (abordagem 3), contando o total de parâmetros. Intervalos de confiança de 95% por bootstrap (300 reamostragens).</li>
       </ul>
       <h3>Limitações</h3>
-      <p>Os modelos são pequenos (até 85 milhões de parâmetros) e a faixa de computação cobre duas ordens de grandeza, então os expoentes têm incerteza grande. Nesse tamanho, embeddings e atenção são uma fração relevante dos FLOPs, o que desloca o ótimo em relação ao Chinchilla. Nos maiores orçamentos o texto da Wikipédia se repete algumas vezes, o que tende a piorar um pouco a perda.</p>
+      <p>Os modelos são pequenos (até 55 milhões de parâmetros) e a computação cobre só 1,5 ordem de grandeza (10¹⁵ a 3 × 10¹⁶ FLOPs), por isso os intervalos de confiança são largos. A taxa de aprendizado seguiu uma regra simples por largura, sem busca para cada tamanho; Porian et al. (2024) mostram que ajustar o otimizador em cada escala é o que falta para chegar ao expoente do Chinchilla, e isso explica parte da diferença que ainda sobra aqui. No ajuste L(N, D), o termo dos dados (β) saiu pouco determinado: faltam treinos longos com modelos grandes. Por isso a calculadora vai só até 10¹⁸ FLOPs.</p>
       <h3>Referências</h3>
       <ol class="refs">
         <li>J. Kaplan et al. <i>Scaling Laws for Neural Language Models</i>. arXiv:2001.08361 (2020).</li>
         <li>J. Hoffmann et al. <i>Training Compute-Optimal Large Language Models</i> (Chinchilla). NeurIPS (2022).</li>
         <li>N. Muennighoff et al. <i>Scaling Data-Constrained Language Models</i>. NeurIPS (2023).</li>
         <li>H. Touvron et al. <i>LLaMA: Open and Efficient Foundation Language Models</i>. arXiv:2302.13971 (2023).</li>
+        <li>T. Pearce e J. Song. <i>Reconciling Kaplan and Chinchilla Scaling Laws</i>. TMLR (2024).</li>
+        <li>T. Porian et al. <i>Resolving Discrepancies in Compute-Optimal Scaling of Language Models</i>. NeurIPS (2024).</li>
       </ol>
     </section>
   </div>

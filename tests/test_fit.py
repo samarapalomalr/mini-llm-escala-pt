@@ -54,4 +54,4 @@ def test_export_is_valid_json(runs):
     text = json.dumps(data)
     assert "NaN" not in text and "Infinity" not in text
     assert data["summary"]["runs"] == len(runs)
-    assert len(data["allocation"]) == 25
+    assert len(data["allocation"]) == 21 and data["param_count"] == "total"

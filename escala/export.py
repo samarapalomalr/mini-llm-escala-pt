@@ -33,9 +33,19 @@ def downsample(points: list[dict], keep: int = 90) -> list[dict]:
     return [points[i] for i in idx]
 
 
+def with_total_params(runs: list[dict]) -> list[dict]:
+    """Cópia dos treinos em que N passa a ser o total de parâmetros (com embeddings), como no Chinchilla."""
+    return [{**r, "params_non_embedding": r.get("params_total") or r["params_non_embedding"]} for r in runs]
+
+
 def build(runs: list[dict], simulated: bool, tokenizer_stats: dict | None, meta: dict | None) -> dict:
-    a2 = fit.approach2(runs)
-    a3 = fit.approach3(runs)
+    # Análise principal com o total de parâmetros (recomendação de Pearce & Song, 2024);
+    # a contagem sem embeddings (estilo Kaplan, 2020) fica como comparação.
+    total = with_total_params(runs)
+    a2 = fit.approach2(total)
+    a3 = fit.approach3(total)
+    a2_ne = fit.approach2(runs)
+    a3_ne = fit.approach3(runs)
     budgets = sorted({r["compute"] for r in runs})
     measured = [r["achieved_tflops"] for r in runs if r.get("achieved_tflops")]
     tflops = float(np.median(measured)) if measured else T4_TFLOPS
@@ -63,9 +73,13 @@ def build(runs: list[dict], simulated: bool, tokenizer_stats: dict | None, meta:
             "evals": [{"flops": e["flops"], "loss": e["val_loss"]} for e in r["evals"]],
             "samples": r.get("samples", []),
         } for r in sorted(runs, key=lambda r: (r["compute"], r["params_non_embedding"]))],
+        "param_count": "total",
         "approach2": a2,
         "approach3": a3,
-        "allocation": [fit.optimal_allocation(a3, c) for c in np.geomspace(1e15, 1e21, 25)],
+        "approach2_non_embedding": a2_ne,
+        "approach3_non_embedding": a3_ne,
+        "references": {"kaplan_a": 0.73, "chinchilla_a": 0.49, "porian_corrected_a": 0.60},
+        "allocation": [fit.optimal_allocation(a3, c) for c in np.geomspace(1e14, 1e19, 21)],
         "envelope": fit.envelope(runs),
         "chinchilla": fit.CHINCHILLA,
         "tokenizer": tokenizer_stats,
@@ -110,8 +124,10 @@ def main() -> None:
     args.out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     a2, a3 = data["approach2"], data["approach3"]
     print(f"✅ {args.out} ({args.out.stat().st_size / 1024:.0f} KB) · {len(runs)} treinos")
-    if "n_opt_law" in a2:
-        print(f"IsoFLOP: N_opt ∝ C^{a2['n_opt_law']['exponent']:.2f} · D_opt ∝ C^{a2['d_opt_law']['exponent']:.2f}")
+    for label, k in (("total de parâmetros", "approach2"), ("sem embeddings", "approach2_non_embedding")):
+        law = data[k].get("n_opt_law")
+        if law:
+            print(f"IsoFLOP ({label}): N_opt ∝ C^{law['exponent']:.2f} · D_opt ∝ C^{data[k]['d_opt_law']['exponent']:.2f}")
     print(f"L(N,D) = {a3['E']:.2f} + {a3['A']:.0f}/N^{a3['alpha']:.2f} + {a3['B']:.0f}/D^{a3['beta']:.2f} "
           f"(erro médio {100 * a3['mean_rel_error']:.1f}%)")
 
