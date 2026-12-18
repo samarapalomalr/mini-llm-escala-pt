@@ -8,7 +8,7 @@
 ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)
 ![Kaggle](https://img.shields.io/badge/Kaggle_T4_×2-20BEFF?logo=kaggle&logoColor=white)
 
-**Resultados interativos:** _link do site aqui_
+**Resultados interativos:** https://samarapalomalr.github.io/mini-llm-escala-pt/
 
 ## A pergunta
 
@@ -99,7 +99,7 @@ tests/
 
 ## Publicar o site
 
-Na Vercel: **Add New → Project**, importe o repositório e defina **Root Directory = `site`**, com Framework Preset **Other** e build vazio.
+O site é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml` a cada push que altera `site/` (em Settings → Pages, Source = GitHub Actions).
 
 ## Referências
 
