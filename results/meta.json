@@ -1,0 +1,18 @@
+{
+  "dataset": "wikimedia/wikipedia:20231101.pt",
+  "vocab_size": 8192,
+  "eot_id": 0,
+  "val": {
+    "documents": 2703,
+    "tokens": 2258099,
+    "bytes": 8008225,
+    "bytes_per_token": 3.546445483568258
+  },
+  "train": {
+    "documents": 885170,
+    "tokens": 738386517,
+    "bytes": 2596189986,
+    "bytes_per_token": 3.516031138472156
+  },
+  "minutes": 19.3
+}

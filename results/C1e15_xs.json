@@ -1,0 +1,575 @@
+{
+ "run_id": "C1e15_xs",
+ "shape": {
+  "name": "xs",
+  "d_model": 192,
+  "n_layer": 4,
+  "n_head": 4
+ },
+ "compute": 1000000000000000.0,
+ "tokens": 44595713,
+ "steps": 1360,
+ "params_non_embedding": 1771200,
+ "params_total": 3344064,
+ "flops_per_token": 22423680.0,
+ "params_measured": {
+  "total": 3344064,
+  "embedding": 1572864,
+  "non_embedding": 1771200
+ },
+ "micro_batch": 64,
+ "grad_accum": 1,
+ "peak_lr": 0.0024494897427831783,
+ "warmup_steps": 50,
+ "tokens_seen": 44564480,
+ "flops_actual": 999299638886400.0,
+ "epochs": 0.06035386477675892,
+ "final_val_loss": 3.70361,
+ "final_bpb": 1.50663,
+ "curve": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 18369478656000.0,
+   "train_loss": 8.3146
+  },
+  {
+   "step": 50,
+   "tokens": 1638400,
+   "flops": 36738957312000.0,
+   "train_loss": 7.4057
+  },
+  {
+   "step": 75,
+   "tokens": 2457600,
+   "flops": 55108435968000.0,
+   "train_loss": 6.7935
+  },
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "flops": 73477914624000.0,
+   "train_loss": 6.3098
+  },
+  {
+   "step": 125,
+   "tokens": 4096000,
+   "flops": 91847393280000.0,
+   "train_loss": 5.9454
+  },
+  {
+   "step": 150,
+   "tokens": 4915200,
+   "flops": 110216871936000.0,
+   "train_loss": 5.6788
+  },
+  {
+   "step": 175,
+   "tokens": 5734400,
+   "flops": 128586350592000.0,
+   "train_loss": 5.4424
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "flops": 146955829248000.0,
+   "train_loss": 5.2643
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 165325307904000.0,
+   "train_loss": 5.124
+  },
+  {
+   "step": 250,
+   "tokens": 8192000,
+   "flops": 183694786560000.0,
+   "train_loss": 4.9889
+  },
+  {
+   "step": 275,
+   "tokens": 9011200,
+   "flops": 202064265216000.0,
+   "train_loss": 4.8937
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "flops": 220433743872000.0,
+   "train_loss": 4.7795
+  },
+  {
+   "step": 325,
+   "tokens": 10649600,
+   "flops": 238803222528000.0,
+   "train_loss": 4.6865
+  },
+  {
+   "step": 350,
+   "tokens": 11468800,
+   "flops": 257172701184000.0,
+   "train_loss": 4.6097
+  },
+  {
+   "step": 375,
+   "tokens": 12288000,
+   "flops": 275542179840000.0,
+   "train_loss": 4.5448
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "flops": 293911658496000.0,
+   "train_loss": 4.5035
+  },
+  {
+   "step": 425,
+   "tokens": 13926400,
+   "flops": 312281137152000.0,
+   "train_loss": 4.4437
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 330650615808000.0,
+   "train_loss": 4.4036
+  },
+  {
+   "step": 475,
+   "tokens": 15564800,
+   "flops": 349020094464000.0,
+   "train_loss": 4.3532
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "flops": 367389573120000.0,
+   "train_loss": 4.3042
+  },
+  {
+   "step": 525,
+   "tokens": 17203200,
+   "flops": 385759051776000.0,
+   "train_loss": 4.269
+  },
+  {
+   "step": 550,
+   "tokens": 18022400,
+   "flops": 404128530432000.0,
+   "train_loss": 4.2332
+  },
+  {
+   "step": 575,
+   "tokens": 18841600,
+   "flops": 422498009088000.0,
+   "train_loss": 4.2016
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "flops": 440867487744000.0,
+   "train_loss": 4.1413
+  },
+  {
+   "step": 625,
+   "tokens": 20480000,
+   "flops": 459236966400000.0,
+   "train_loss": 4.1014
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 477606445056000.0,
+   "train_loss": 4.0831
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 495975923712000.0,
+   "train_loss": 4.0216
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "flops": 514345402368000.0,
+   "train_loss": 4.0108
+  },
+  {
+   "step": 725,
+   "tokens": 23756800,
+   "flops": 532714881024000.0,
+   "train_loss": 3.9863
+  },
+  {
+   "step": 750,
+   "tokens": 24576000,
+   "flops": 551084359680000.0,
+   "train_loss": 3.9534
+  },
+  {
+   "step": 775,
+   "tokens": 25395200,
+   "flops": 569453838336000.0,
+   "train_loss": 3.9187
+  },
+  {
+   "step": 800,
+   "tokens": 26214400,
+   "flops": 587823316992000.0,
+   "train_loss": 3.8784
+  },
+  {
+   "step": 825,
+   "tokens": 27033600,
+   "flops": 606192795648000.0,
+   "train_loss": 3.8444
+  },
+  {
+   "step": 850,
+   "tokens": 27852800,
+   "flops": 624562274304000.0,
+   "train_loss": 3.8442
+  },
+  {
+   "step": 875,
+   "tokens": 28672000,
+   "flops": 642931752960000.0,
+   "train_loss": 3.8076
+  },
+  {
+   "step": 900,
+   "tokens": 29491200,
+   "flops": 661301231616000.0,
+   "train_loss": 3.8083
+  },
+  {
+   "step": 925,
+   "tokens": 30310400,
+   "flops": 679670710272000.0,
+   "train_loss": 3.7946
+  },
+  {
+   "step": 950,
+   "tokens": 31129600,
+   "flops": 698040188928000.0,
+   "train_loss": 3.7816
+  },
+  {
+   "step": 975,
+   "tokens": 31948800,
+   "flops": 716409667584000.0,
+   "train_loss": 3.7635
+  },
+  {
+   "step": 1000,
+   "tokens": 32768000,
+   "flops": 734779146240000.0,
+   "train_loss": 3.7623
+  },
+  {
+   "step": 1025,
+   "tokens": 33587200,
+   "flops": 753148624896000.0,
+   "train_loss": 3.7444
+  },
+  {
+   "step": 1050,
+   "tokens": 34406400,
+   "flops": 771518103552000.0,
+   "train_loss": 3.7259
+  },
+  {
+   "step": 1075,
+   "tokens": 35225600,
+   "flops": 789887582208000.0,
+   "train_loss": 3.7189
+  },
+  {
+   "step": 1100,
+   "tokens": 36044800,
+   "flops": 808257060864000.0,
+   "train_loss": 3.6798
+  },
+  {
+   "step": 1125,
+   "tokens": 36864000,
+   "flops": 826626539520000.0,
+   "train_loss": 3.6693
+  },
+  {
+   "step": 1150,
+   "tokens": 37683200,
+   "flops": 844996018176000.0,
+   "train_loss": 3.673
+  },
+  {
+   "step": 1175,
+   "tokens": 38502400,
+   "flops": 863365496832000.0,
+   "train_loss": 3.6494
+  },
+  {
+   "step": 1200,
+   "tokens": 39321600,
+   "flops": 881734975488000.0,
+   "train_loss": 3.6522
+  },
+  {
+   "step": 1225,
+   "tokens": 40140800,
+   "flops": 900104454144000.0,
+   "train_loss": 3.6504
+  },
+  {
+   "step": 1250,
+   "tokens": 40960000,
+   "flops": 918473932800000.0,
+   "train_loss": 3.628
+  },
+  {
+   "step": 1275,
+   "tokens": 41779200,
+   "flops": 936843411456000.0,
+   "train_loss": 3.6275
+  },
+  {
+   "step": 1300,
+   "tokens": 42598400,
+   "flops": 955212890112000.0,
+   "train_loss": 3.6304
+  },
+  {
+   "step": 1325,
+   "tokens": 43417600,
+   "flops": 973582368768000.0,
+   "train_loss": 3.6505
+  },
+  {
+   "step": 1350,
+   "tokens": 44236800,
+   "flops": 991951847424000.0,
+   "train_loss": 3.6263
+  },
+  {
+   "step": 1360,
+   "tokens": 44564480,
+   "flops": 999299638886400.0,
+   "train_loss": 3.6286
+  }
+ ],
+ "evals": [
+  {
+   "step": 45,
+   "tokens": 1474560,
+   "flops": 33065061580800.0,
+   "val_loss": 7.0231
+  },
+  {
+   "step": 90,
+   "tokens": 2949120,
+   "flops": 66130123161600.0,
+   "val_loss": 6.2128
+  },
+  {
+   "step": 135,
+   "tokens": 4423680,
+   "flops": 99195184742400.0,
+   "val_loss": 5.7114
+  },
+  {
+   "step": 180,
+   "tokens": 5898240,
+   "flops": 132260246323200.0,
+   "val_loss": 5.3689
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 165325307904000.0,
+   "val_loss": 5.1151
+  },
+  {
+   "step": 270,
+   "tokens": 8847360,
+   "flops": 198390369484800.0,
+   "val_loss": 4.9051
+  },
+  {
+   "step": 315,
+   "tokens": 10321920,
+   "flops": 231455431065600.0,
+   "val_loss": 4.7462
+  },
+  {
+   "step": 360,
+   "tokens": 11796480,
+   "flops": 264520492646400.0,
+   "val_loss": 4.6226
+  },
+  {
+   "step": 405,
+   "tokens": 13271040,
+   "flops": 297585554227200.0,
+   "val_loss": 4.525
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 330650615808000.0,
+   "val_loss": 4.447
+  },
+  {
+   "step": 495,
+   "tokens": 16220160,
+   "flops": 363715677388800.0,
+   "val_loss": 4.364
+  },
+  {
+   "step": 540,
+   "tokens": 17694720,
+   "flops": 396780738969600.0,
+   "val_loss": 4.2968
+  },
+  {
+   "step": 585,
+   "tokens": 19169280,
+   "flops": 429845800550400.0,
+   "val_loss": 4.2198
+  },
+  {
+   "step": 630,
+   "tokens": 20643840,
+   "flops": 462910862131200.0,
+   "val_loss": 4.1442
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 495975923712000.0,
+   "val_loss": 4.0862
+  },
+  {
+   "step": 720,
+   "tokens": 23592960,
+   "flops": 529040985292800.0,
+   "val_loss": 4.0328
+  },
+  {
+   "step": 765,
+   "tokens": 25067520,
+   "flops": 562106046873600.0,
+   "val_loss": 3.986
+  },
+  {
+   "step": 810,
+   "tokens": 26542080,
+   "flops": 595171108454400.0,
+   "val_loss": 3.9456
+  },
+  {
+   "step": 855,
+   "tokens": 28016640,
+   "flops": 628236170035200.0,
+   "val_loss": 3.9065
+  },
+  {
+   "step": 900,
+   "tokens": 29491200,
+   "flops": 661301231616000.0,
+   "val_loss": 3.8707
+  },
+  {
+   "step": 945,
+   "tokens": 30965760,
+   "flops": 694366293196800.0,
+   "val_loss": 3.8405
+  },
+  {
+   "step": 990,
+   "tokens": 32440320,
+   "flops": 727431354777600.0,
+   "val_loss": 3.817
+  },
+  {
+   "step": 1035,
+   "tokens": 33914880,
+   "flops": 760496416358400.0,
+   "val_loss": 3.7959
+  },
+  {
+   "step": 1080,
+   "tokens": 35389440,
+   "flops": 793561477939200.0,
+   "val_loss": 3.775
+  },
+  {
+   "step": 1125,
+   "tokens": 36864000,
+   "flops": 826626539520000.0,
+   "val_loss": 3.7609
+  },
+  {
+   "step": 1170,
+   "tokens": 38338560,
+   "flops": 859691601100800.0,
+   "val_loss": 3.7459
+  },
+  {
+   "step": 1215,
+   "tokens": 39813120,
+   "flops": 892756662681600.0,
+   "val_loss": 3.7333
+  },
+  {
+   "step": 1260,
+   "tokens": 41287680,
+   "flops": 925821724262400.0,
+   "val_loss": 3.7226
+  },
+  {
+   "step": 1305,
+   "tokens": 42762240,
+   "flops": 958886785843200.0,
+   "val_loss": 3.7151
+  },
+  {
+   "step": 1350,
+   "tokens": 44236800,
+   "flops": 991951847424000.0,
+   "val_loss": 3.707
+  },
+  {
+   "step": 1360,
+   "tokens": 44564480,
+   "flops": 999299638886400.0,
+   "val_loss": 3.7036
+  }
+ ],
+ "seconds": 230.1,
+ "tokens_per_second": 193698,
+ "achieved_tflops": 4.34,
+ "device": "Tesla T4",
+ "samples": [
+  {
+   "prompt": "O Brasil é",
+   "text": "um tipo de congatoria que está a partir do século XII. O seu uso foi um processo de subestruturação para uma grande variedade de renda, o que se transformou na linha de vasta distância. Varia-se a um conjunto de cessões de flex"
+  },
+  {
+   "prompt": "A teoria da relatividade",
+   "text": "científica ou a qual o sistema de desenvolvimento é inconstitucional, pois os processos de trabalho são utilizados em pesquisa e as questões de uso de ecositivos e de dados. A pesquisa é o termo, por exemplo, que permite o conhecimento do processo de elaboração de processos e/ouver"
+  },
+  {
+   "prompt": "Ouro Preto é uma cidade",
+   "text": "central comercial.\n\nEm março de 2016, a estação de rádio de TV fez parte da indústria da rádio, onde os alunos se destacam o evento de rádio de futebol em 2011 a emissora. Além disso, o programa foram transmitidos para a AWF Music Awards e o TVF Music"
+  },
+  {
+   "prompt": "Em 1969, o homem",
+   "text": "de Lenébamo (Acapora da Cidu, de Ou, também conhecido como Aeroyazu) é membro da Academia de Medicina de Lisboa, o mais influente e único membro da Associação Francesa (URUA) para a União Europeia, na"
+  },
+  {
+   "prompt": "A inteligência artificial",
+   "text": ", pode-se ser observado em todos os sistemas, tais como o sistema, como o \"vocazo de cespas\" ou \"vocazo\" ou \"mirazo\"), ou seja, por exemplo, também de fato de que são descritos por um modelo de"
+  }
+ ]
+}

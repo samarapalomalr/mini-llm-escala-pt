@@ -1,0 +1,629 @@
+{
+ "run_id": "C1e16_ml",
+ "shape": {
+  "name": "ml",
+  "d_model": 512,
+  "n_layer": 8,
+  "n_head": 8
+ },
+ "compute": 1e+16,
+ "tokens": 52099171,
+ "steps": 1589,
+ "params_non_embedding": 25698816,
+ "params_total": 29893120,
+ "flops_per_token": 191941632.0,
+ "params_measured": {
+  "total": 29893120,
+  "embedding": 4194304,
+  "non_embedding": 25698816
+ },
+ "micro_batch": 32,
+ "grad_accum": 2,
+ "peak_lr": 0.0015,
+ "warmup_steps": 50,
+ "tokens_seen": 52068352,
+ "flops_actual": 9994084458430464.0,
+ "epochs": 0.07051639053696318,
+ "final_val_loss": 3.31638,
+ "final_bpb": 1.3491,
+ "curve": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 157238584934400.0,
+   "train_loss": 8.0457
+  },
+  {
+   "step": 50,
+   "tokens": 1638400,
+   "flops": 314477169868800.0,
+   "train_loss": 7.2507
+  },
+  {
+   "step": 75,
+   "tokens": 2457600,
+   "flops": 471715754803200.0,
+   "train_loss": 6.7861
+  },
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "flops": 628954339737600.0,
+   "train_loss": 6.3307
+  },
+  {
+   "step": 125,
+   "tokens": 4096000,
+   "flops": 786192924672000.0,
+   "train_loss": 6.0091
+  },
+  {
+   "step": 150,
+   "tokens": 4915200,
+   "flops": 943431509606400.0,
+   "train_loss": 5.7759
+  },
+  {
+   "step": 175,
+   "tokens": 5734400,
+   "flops": 1100670094540800.0,
+   "train_loss": 5.5688
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "flops": 1257908679475200.0,
+   "train_loss": 5.3846
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 1415147264409600.0,
+   "train_loss": 5.2304
+  },
+  {
+   "step": 250,
+   "tokens": 8192000,
+   "flops": 1572385849344000.0,
+   "train_loss": 5.1098
+  },
+  {
+   "step": 275,
+   "tokens": 9011200,
+   "flops": 1729624434278400.0,
+   "train_loss": 4.9738
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "flops": 1886863019212800.0,
+   "train_loss": 4.8575
+  },
+  {
+   "step": 325,
+   "tokens": 10649600,
+   "flops": 2044101604147200.0,
+   "train_loss": 4.7494
+  },
+  {
+   "step": 350,
+   "tokens": 11468800,
+   "flops": 2201340189081600.0,
+   "train_loss": 4.6607
+  },
+  {
+   "step": 375,
+   "tokens": 12288000,
+   "flops": 2358578774016000.0,
+   "train_loss": 4.6166
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "flops": 2515817358950400.0,
+   "train_loss": 4.5333
+  },
+  {
+   "step": 425,
+   "tokens": 13926400,
+   "flops": 2673055943884800.0,
+   "train_loss": 4.4564
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 2830294528819200.0,
+   "train_loss": 4.3776
+  },
+  {
+   "step": 475,
+   "tokens": 15564800,
+   "flops": 2987533113753600.0,
+   "train_loss": 4.3173
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "flops": 3144771698688000.0,
+   "train_loss": 4.23
+  },
+  {
+   "step": 525,
+   "tokens": 17203200,
+   "flops": 3302010283622400.0,
+   "train_loss": 4.1259
+  },
+  {
+   "step": 550,
+   "tokens": 18022400,
+   "flops": 3459248868556800.0,
+   "train_loss": 4.0484
+  },
+  {
+   "step": 575,
+   "tokens": 18841600,
+   "flops": 3616487453491200.0,
+   "train_loss": 3.9753
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "flops": 3773726038425600.0,
+   "train_loss": 3.9543
+  },
+  {
+   "step": 625,
+   "tokens": 20480000,
+   "flops": 3930964623360000.0,
+   "train_loss": 3.8996
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 4088203208294400.0,
+   "train_loss": 3.8852
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 4245441793228800.0,
+   "train_loss": 3.8179
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "flops": 4402680378163200.0,
+   "train_loss": 3.7718
+  },
+  {
+   "step": 725,
+   "tokens": 23756800,
+   "flops": 4559918963097600.0,
+   "train_loss": 3.714
+  },
+  {
+   "step": 750,
+   "tokens": 24576000,
+   "flops": 4717157548032000.0,
+   "train_loss": 3.6612
+  },
+  {
+   "step": 775,
+   "tokens": 25395200,
+   "flops": 4874396132966400.0,
+   "train_loss": 3.6751
+  },
+  {
+   "step": 800,
+   "tokens": 26214400,
+   "flops": 5031634717900800.0,
+   "train_loss": 3.6691
+  },
+  {
+   "step": 825,
+   "tokens": 27033600,
+   "flops": 5188873302835200.0,
+   "train_loss": 3.6256
+  },
+  {
+   "step": 850,
+   "tokens": 27852800,
+   "flops": 5346111887769600.0,
+   "train_loss": 3.5987
+  },
+  {
+   "step": 875,
+   "tokens": 28672000,
+   "flops": 5503350472704000.0,
+   "train_loss": 3.5771
+  },
+  {
+   "step": 900,
+   "tokens": 29491200,
+   "flops": 5660589057638400.0,
+   "train_loss": 3.5512
+  },
+  {
+   "step": 925,
+   "tokens": 30310400,
+   "flops": 5817827642572800.0,
+   "train_loss": 3.5192
+  },
+  {
+   "step": 950,
+   "tokens": 31129600,
+   "flops": 5975066227507200.0,
+   "train_loss": 3.4985
+  },
+  {
+   "step": 975,
+   "tokens": 31948800,
+   "flops": 6132304812441600.0,
+   "train_loss": 3.4901
+  },
+  {
+   "step": 1000,
+   "tokens": 32768000,
+   "flops": 6289543397376000.0,
+   "train_loss": 3.4825
+  },
+  {
+   "step": 1025,
+   "tokens": 33587200,
+   "flops": 6446781982310400.0,
+   "train_loss": 3.4475
+  },
+  {
+   "step": 1050,
+   "tokens": 34406400,
+   "flops": 6604020567244800.0,
+   "train_loss": 3.4369
+  },
+  {
+   "step": 1075,
+   "tokens": 35225600,
+   "flops": 6761259152179200.0,
+   "train_loss": 3.4361
+  },
+  {
+   "step": 1100,
+   "tokens": 36044800,
+   "flops": 6918497737113600.0,
+   "train_loss": 3.4237
+  },
+  {
+   "step": 1125,
+   "tokens": 36864000,
+   "flops": 7075736322048000.0,
+   "train_loss": 3.4142
+  },
+  {
+   "step": 1150,
+   "tokens": 37683200,
+   "flops": 7232974906982400.0,
+   "train_loss": 3.3884
+  },
+  {
+   "step": 1175,
+   "tokens": 38502400,
+   "flops": 7390213491916800.0,
+   "train_loss": 3.345
+  },
+  {
+   "step": 1200,
+   "tokens": 39321600,
+   "flops": 7547452076851200.0,
+   "train_loss": 3.3506
+  },
+  {
+   "step": 1225,
+   "tokens": 40140800,
+   "flops": 7704690661785600.0,
+   "train_loss": 3.3593
+  },
+  {
+   "step": 1250,
+   "tokens": 40960000,
+   "flops": 7861929246720000.0,
+   "train_loss": 3.3379
+  },
+  {
+   "step": 1275,
+   "tokens": 41779200,
+   "flops": 8019167831654400.0,
+   "train_loss": 3.3275
+  },
+  {
+   "step": 1300,
+   "tokens": 42598400,
+   "flops": 8176406416588800.0,
+   "train_loss": 3.3265
+  },
+  {
+   "step": 1325,
+   "tokens": 43417600,
+   "flops": 8333645001523200.0,
+   "train_loss": 3.3213
+  },
+  {
+   "step": 1350,
+   "tokens": 44236800,
+   "flops": 8490883586457600.0,
+   "train_loss": 3.3033
+  },
+  {
+   "step": 1375,
+   "tokens": 45056000,
+   "flops": 8648122171392000.0,
+   "train_loss": 3.2679
+  },
+  {
+   "step": 1400,
+   "tokens": 45875200,
+   "flops": 8805360756326400.0,
+   "train_loss": 3.2715
+  },
+  {
+   "step": 1425,
+   "tokens": 46694400,
+   "flops": 8962599341260800.0,
+   "train_loss": 3.2637
+  },
+  {
+   "step": 1450,
+   "tokens": 47513600,
+   "flops": 9119837926195200.0,
+   "train_loss": 3.2556
+  },
+  {
+   "step": 1475,
+   "tokens": 48332800,
+   "flops": 9277076511129600.0,
+   "train_loss": 3.2512
+  },
+  {
+   "step": 1500,
+   "tokens": 49152000,
+   "flops": 9434315096064000.0,
+   "train_loss": 3.2785
+  },
+  {
+   "step": 1525,
+   "tokens": 49971200,
+   "flops": 9591553680998400.0,
+   "train_loss": 3.2439
+  },
+  {
+   "step": 1550,
+   "tokens": 50790400,
+   "flops": 9748792265932800.0,
+   "train_loss": 3.271
+  },
+  {
+   "step": 1575,
+   "tokens": 51609600,
+   "flops": 9906030850867200.0,
+   "train_loss": 3.2449
+  },
+  {
+   "step": 1589,
+   "tokens": 52068352,
+   "flops": 9994084458430464.0,
+   "train_loss": 3.2445
+  }
+ ],
+ "evals": [
+  {
+   "step": 52,
+   "tokens": 1703936,
+   "flops": 327056256663552.0,
+   "val_loss": 7.0404
+  },
+  {
+   "step": 104,
+   "tokens": 3407872,
+   "flops": 654112513327104.0,
+   "val_loss": 6.1073
+  },
+  {
+   "step": 156,
+   "tokens": 5111808,
+   "flops": 981168769990656.0,
+   "val_loss": 5.6512
+  },
+  {
+   "step": 208,
+   "tokens": 6815744,
+   "flops": 1308225026654208.0,
+   "val_loss": 5.3404
+  },
+  {
+   "step": 260,
+   "tokens": 8519680,
+   "flops": 1635281283317760.0,
+   "val_loss": 5.0771
+  },
+  {
+   "step": 312,
+   "tokens": 10223616,
+   "flops": 1962337539981312.0,
+   "val_loss": 4.8714
+  },
+  {
+   "step": 364,
+   "tokens": 11927552,
+   "flops": 2289393796644864.0,
+   "val_loss": 4.7004
+  },
+  {
+   "step": 416,
+   "tokens": 13631488,
+   "flops": 2616450053308416.0,
+   "val_loss": 4.5367
+  },
+  {
+   "step": 468,
+   "tokens": 15335424,
+   "flops": 2943506309971968.0,
+   "val_loss": 4.3795
+  },
+  {
+   "step": 520,
+   "tokens": 17039360,
+   "flops": 3270562566635520.0,
+   "val_loss": 4.2234
+  },
+  {
+   "step": 572,
+   "tokens": 18743296,
+   "flops": 3597618823299072.0,
+   "val_loss": 4.0764
+  },
+  {
+   "step": 624,
+   "tokens": 20447232,
+   "flops": 3924675079962624.0,
+   "val_loss": 3.9806
+  },
+  {
+   "step": 676,
+   "tokens": 22151168,
+   "flops": 4251731336626176.0,
+   "val_loss": 3.8951
+  },
+  {
+   "step": 728,
+   "tokens": 23855104,
+   "flops": 4578787593289728.0,
+   "val_loss": 3.8322
+  },
+  {
+   "step": 780,
+   "tokens": 25559040,
+   "flops": 4905843849953280.0,
+   "val_loss": 3.7559
+  },
+  {
+   "step": 832,
+   "tokens": 27262976,
+   "flops": 5232900106616832.0,
+   "val_loss": 3.7092
+  },
+  {
+   "step": 884,
+   "tokens": 28966912,
+   "flops": 5559956363280384.0,
+   "val_loss": 3.6605
+  },
+  {
+   "step": 936,
+   "tokens": 30670848,
+   "flops": 5887012619943936.0,
+   "val_loss": 3.618
+  },
+  {
+   "step": 988,
+   "tokens": 32374784,
+   "flops": 6214068876607488.0,
+   "val_loss": 3.5758
+  },
+  {
+   "step": 1040,
+   "tokens": 34078720,
+   "flops": 6541125133271040.0,
+   "val_loss": 3.5423
+  },
+  {
+   "step": 1092,
+   "tokens": 35782656,
+   "flops": 6868181389934592.0,
+   "val_loss": 3.5127
+  },
+  {
+   "step": 1144,
+   "tokens": 37486592,
+   "flops": 7195237646598144.0,
+   "val_loss": 3.4806
+  },
+  {
+   "step": 1196,
+   "tokens": 39190528,
+   "flops": 7522293903261696.0,
+   "val_loss": 3.4559
+  },
+  {
+   "step": 1248,
+   "tokens": 40894464,
+   "flops": 7849350159925248.0,
+   "val_loss": 3.436
+  },
+  {
+   "step": 1300,
+   "tokens": 42598400,
+   "flops": 8176406416588800.0,
+   "val_loss": 3.4124
+  },
+  {
+   "step": 1352,
+   "tokens": 44302336,
+   "flops": 8503462673252352.0,
+   "val_loss": 3.3962
+  },
+  {
+   "step": 1404,
+   "tokens": 46006272,
+   "flops": 8830518929915904.0,
+   "val_loss": 3.3806
+  },
+  {
+   "step": 1456,
+   "tokens": 47710208,
+   "flops": 9157575186579456.0,
+   "val_loss": 3.3671
+  },
+  {
+   "step": 1508,
+   "tokens": 49414144,
+   "flops": 9484631443243008.0,
+   "val_loss": 3.3581
+  },
+  {
+   "step": 1560,
+   "tokens": 51118080,
+   "flops": 9811687699906560.0,
+   "val_loss": 3.3492
+  },
+  {
+   "step": 1589,
+   "tokens": 52068352,
+   "flops": 9994084458430464.0,
+   "val_loss": 3.3164
+  }
+ ],
+ "seconds": 1211.6,
+ "tokens_per_second": 42975,
+ "achieved_tflops": 8.25,
+ "device": "Tesla T4",
+ "samples": [
+  {
+   "prompt": "O Brasil é",
+   "text": "um tipo de de dedoras que cobre a uma dedontação de erosão, ou seja, a dedoplasia, de forma que o courora precisa ser a dedoplacado.\n\nAs fêmeas são frequentemente descritas pelos próprios antigos"
+  },
+  {
+   "prompt": "A teoria da relatividade",
+   "text": "geral é a comparação entre o desenvolvimento dos recursos e a aplicação da física do sistema de controle das normas (executive o controle e a forma de uma teoria da tecnologia) e o termo se referir a esses dados.\n\nAs consequências do desenvolvimento dos dados e a sua"
+  },
+  {
+   "prompt": "Ouro Preto é uma cidade",
+   "text": "localizada no estado americano de Missouri.\n\nDemografia \nSegundo o censo americano de 2000, a sua população era de 154 habitantes.\nEm 2006, foi estimada uma população de 149, um decréscimo de 5 (-5.4%).\n\nGeografia"
+  },
+  {
+   "prompt": "Em 1969, o homem",
+   "text": "iniciou um novo projeto de investigação de um governo e a partir de 1968, onde trabalhou com a sua família para desenvolver uma família de empresas de ensino para os sistemas científicos e tecnológicos, o que mais tarde se interessou pelas investigações profissionais em áreas de pesquisa e produção.\n\nRev"
+  },
+  {
+   "prompt": "A inteligência artificial",
+   "text": ", que permite a acoplamento e de proteção, além de uma pequena parte de um sistema de segurança e de manutenção, se for compreensivamente mais eficaz, e se não for uma unidade de segurança.\n\nO projeto de demanda\n\nO nome de uma palavra"
+  }
+ ]
+}

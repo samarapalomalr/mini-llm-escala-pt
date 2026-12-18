@@ -1,0 +1,449 @@
+{
+ "run_id": "C3e15_m",
+ "shape": {
+  "name": "m",
+  "d_model": 384,
+  "n_layer": 8,
+  "n_head": 6
+ },
+ "compute": 3000000000000000.0,
+ "tokens": 26481794,
+ "steps": 808,
+ "params_non_embedding": 14162304,
+ "params_total": 17308032,
+ "flops_per_token": 113285376.0,
+ "params_measured": {
+  "total": 17308032,
+  "embedding": 3145728,
+  "non_embedding": 14162304
+ },
+ "micro_batch": 32,
+ "grad_accum": 2,
+ "peak_lr": 0.0017320508075688772,
+ "warmup_steps": 50,
+ "tokens_seen": 26476544,
+ "flops_actual": 2999405242220544.0,
+ "epochs": 0.03585729613207442,
+ "final_val_loss": 3.75487,
+ "final_bpb": 1.52748,
+ "curve": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 92803380019200.0,
+   "train_loss": 8.087
+  },
+  {
+   "step": 50,
+   "tokens": 1638400,
+   "flops": 185606760038400.0,
+   "train_loss": 7.3034
+  },
+  {
+   "step": 75,
+   "tokens": 2457600,
+   "flops": 278410140057600.0,
+   "train_loss": 6.7988
+  },
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "flops": 371213520076800.0,
+   "train_loss": 6.3321
+  },
+  {
+   "step": 125,
+   "tokens": 4096000,
+   "flops": 464016900096000.0,
+   "train_loss": 5.974
+  },
+  {
+   "step": 150,
+   "tokens": 4915200,
+   "flops": 556820280115200.0,
+   "train_loss": 5.683
+  },
+  {
+   "step": 175,
+   "tokens": 5734400,
+   "flops": 649623660134400.0,
+   "train_loss": 5.4408
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "flops": 742427040153600.0,
+   "train_loss": 5.2555
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 835230420172800.0,
+   "train_loss": 5.1112
+  },
+  {
+   "step": 250,
+   "tokens": 8192000,
+   "flops": 928033800192000.0,
+   "train_loss": 4.9268
+  },
+  {
+   "step": 275,
+   "tokens": 9011200,
+   "flops": 1020837180211200.0,
+   "train_loss": 4.8332
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "flops": 1113640560230400.0,
+   "train_loss": 4.7102
+  },
+  {
+   "step": 325,
+   "tokens": 10649600,
+   "flops": 1206443940249600.0,
+   "train_loss": 4.5864
+  },
+  {
+   "step": 350,
+   "tokens": 11468800,
+   "flops": 1299247320268800.0,
+   "train_loss": 4.5051
+  },
+  {
+   "step": 375,
+   "tokens": 12288000,
+   "flops": 1392050700288000.0,
+   "train_loss": 4.3852
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "flops": 1484854080307200.0,
+   "train_loss": 4.3475
+  },
+  {
+   "step": 425,
+   "tokens": 13926400,
+   "flops": 1577657460326400.0,
+   "train_loss": 4.2809
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 1670460840345600.0,
+   "train_loss": 4.2357
+  },
+  {
+   "step": 475,
+   "tokens": 15564800,
+   "flops": 1763264220364800.0,
+   "train_loss": 4.1642
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "flops": 1856067600384000.0,
+   "train_loss": 4.0945
+  },
+  {
+   "step": 525,
+   "tokens": 17203200,
+   "flops": 1948870980403200.0,
+   "train_loss": 4.0404
+  },
+  {
+   "step": 550,
+   "tokens": 18022400,
+   "flops": 2041674360422400.0,
+   "train_loss": 4.0011
+  },
+  {
+   "step": 575,
+   "tokens": 18841600,
+   "flops": 2134477740441600.0,
+   "train_loss": 3.9472
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "flops": 2227281120460800.0,
+   "train_loss": 3.8954
+  },
+  {
+   "step": 625,
+   "tokens": 20480000,
+   "flops": 2320084500480000.0,
+   "train_loss": 3.8538
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 2412887880499200.0,
+   "train_loss": 3.8256
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 2505691260518400.0,
+   "train_loss": 3.8035
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "flops": 2598494640537600.0,
+   "train_loss": 3.766
+  },
+  {
+   "step": 725,
+   "tokens": 23756800,
+   "flops": 2691298020556800.0,
+   "train_loss": 3.7439
+  },
+  {
+   "step": 750,
+   "tokens": 24576000,
+   "flops": 2784101400576000.0,
+   "train_loss": 3.7273
+  },
+  {
+   "step": 775,
+   "tokens": 25395200,
+   "flops": 2876904780595200.0,
+   "train_loss": 3.7012
+  },
+  {
+   "step": 800,
+   "tokens": 26214400,
+   "flops": 2969708160614400.0,
+   "train_loss": 3.682
+  },
+  {
+   "step": 808,
+   "tokens": 26476544,
+   "flops": 2999405242220544.0,
+   "train_loss": 3.6888
+  }
+ ],
+ "evals": [
+  {
+   "step": 26,
+   "tokens": 851968,
+   "flops": 96515515219968.0,
+   "val_loss": 7.251
+  },
+  {
+   "step": 52,
+   "tokens": 1703936,
+   "flops": 193031030439936.0,
+   "val_loss": 6.8968
+  },
+  {
+   "step": 78,
+   "tokens": 2555904,
+   "flops": 289546545659904.0,
+   "val_loss": 6.4103
+  },
+  {
+   "step": 104,
+   "tokens": 3407872,
+   "flops": 386062060879872.0,
+   "val_loss": 6.0588
+  },
+  {
+   "step": 130,
+   "tokens": 4259840,
+   "flops": 482577576099840.0,
+   "val_loss": 5.7814
+  },
+  {
+   "step": 156,
+   "tokens": 5111808,
+   "flops": 579093091319808.0,
+   "val_loss": 5.5606
+  },
+  {
+   "step": 182,
+   "tokens": 5963776,
+   "flops": 675608606539776.0,
+   "val_loss": 5.3748
+  },
+  {
+   "step": 208,
+   "tokens": 6815744,
+   "flops": 772124121759744.0,
+   "val_loss": 5.2136
+  },
+  {
+   "step": 234,
+   "tokens": 7667712,
+   "flops": 868639636979712.0,
+   "val_loss": 5.0482
+  },
+  {
+   "step": 260,
+   "tokens": 8519680,
+   "flops": 965155152199680.0,
+   "val_loss": 4.9205
+  },
+  {
+   "step": 286,
+   "tokens": 9371648,
+   "flops": 1061670667419648.0,
+   "val_loss": 4.7826
+  },
+  {
+   "step": 312,
+   "tokens": 10223616,
+   "flops": 1158186182639616.0,
+   "val_loss": 4.6748
+  },
+  {
+   "step": 338,
+   "tokens": 11075584,
+   "flops": 1254701697859584.0,
+   "val_loss": 4.5929
+  },
+  {
+   "step": 364,
+   "tokens": 11927552,
+   "flops": 1351217213079552.0,
+   "val_loss": 4.5089
+  },
+  {
+   "step": 390,
+   "tokens": 12779520,
+   "flops": 1447732728299520.0,
+   "val_loss": 4.4358
+  },
+  {
+   "step": 416,
+   "tokens": 13631488,
+   "flops": 1544248243519488.0,
+   "val_loss": 4.3644
+  },
+  {
+   "step": 442,
+   "tokens": 14483456,
+   "flops": 1640763758739456.0,
+   "val_loss": 4.3033
+  },
+  {
+   "step": 468,
+   "tokens": 15335424,
+   "flops": 1737279273959424.0,
+   "val_loss": 4.245
+  },
+  {
+   "step": 494,
+   "tokens": 16187392,
+   "flops": 1833794789179392.0,
+   "val_loss": 4.1868
+  },
+  {
+   "step": 520,
+   "tokens": 17039360,
+   "flops": 1930310304399360.0,
+   "val_loss": 4.1395
+  },
+  {
+   "step": 546,
+   "tokens": 17891328,
+   "flops": 2026825819619328.0,
+   "val_loss": 4.0774
+  },
+  {
+   "step": 572,
+   "tokens": 18743296,
+   "flops": 2123341334839296.0,
+   "val_loss": 4.0251
+  },
+  {
+   "step": 598,
+   "tokens": 19595264,
+   "flops": 2219856850059264.0,
+   "val_loss": 3.9815
+  },
+  {
+   "step": 624,
+   "tokens": 20447232,
+   "flops": 2316372365279232.0,
+   "val_loss": 3.9439
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 2412887880499200.0,
+   "val_loss": 3.9102
+  },
+  {
+   "step": 676,
+   "tokens": 22151168,
+   "flops": 2509403395719168.0,
+   "val_loss": 3.8811
+  },
+  {
+   "step": 702,
+   "tokens": 23003136,
+   "flops": 2605918910939136.0,
+   "val_loss": 3.857
+  },
+  {
+   "step": 728,
+   "tokens": 23855104,
+   "flops": 2702434426159104.0,
+   "val_loss": 3.8386
+  },
+  {
+   "step": 754,
+   "tokens": 24707072,
+   "flops": 2798949941379072.0,
+   "val_loss": 3.8183
+  },
+  {
+   "step": 780,
+   "tokens": 25559040,
+   "flops": 2895465456599040.0,
+   "val_loss": 3.8036
+  },
+  {
+   "step": 806,
+   "tokens": 26411008,
+   "flops": 2991980971819008.0,
+   "val_loss": 3.7899
+  },
+  {
+   "step": 808,
+   "tokens": 26476544,
+   "flops": 2999405242220544.0,
+   "val_loss": 3.7549
+  }
+ ],
+ "seconds": 447.9,
+ "tokens_per_second": 59117,
+ "achieved_tflops": 6.7,
+ "device": "Tesla T4",
+ "samples": [
+  {
+   "prompt": "O Brasil é",
+   "text": "um tipo de fetagem para que o próprio país é uma série de características de relações com as pessoas ou os que são diferentes para uma grande variedade de reações, como a indústria de pessoas, acionistas, a cultura em que se situam os países de um grupo de relações financeiras"
+  },
+  {
+   "prompt": "A teoria da relatividade",
+   "text": "humana ou e ao conceito de \"cidadosa\", ou \"cidadosamente de trabalho\", é a teoria de que se a teoria dos fatores, é a psicologia grega e as outras características físicas, a qual a teoria está associada à natureza de um processo e a teoria científica"
+  },
+  {
+   "prompt": "Ouro Preto é uma cidade",
+   "text": "localizada no estado do Vale do Rio Grande do Sul. A cidade tem uma área de 550 km², dos quais 54 residências cobertos por pessoas.\n\nBetúlio Otogrado"
+  },
+  {
+   "prompt": "Em 1969, o homem",
+   "text": "de São José, da cidade de Açá, foi dado como um dos mais famosos escritores dos membros de seus filhos. Como parte do trabalho de Fábia, a atriz tinha um papel diferente de um novo nome.\n\nEm 1991, o livro era o pai de Bert"
+  },
+  {
+   "prompt": "A inteligência artificial",
+   "text": "da banda, uma vez que o cantor e compositor se tratavam de uma música na língua, e a música deve ser uma forma de amonda.\n\nEm 2007 o \"Vocês\" de Fay-Campell disse que \"uma mulher de uma coisa, uma sara"
+  }
+ ]
+}

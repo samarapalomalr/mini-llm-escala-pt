@@ -1,0 +1,119 @@
+{
+ "run_id": "smoke_xxs",
+ "shape": {
+  "name": "xxxs",
+  "d_model": 96,
+  "n_layer": 3,
+  "n_head": 3
+ },
+ "compute": 3000000000000.0,
+ "tokens": 1310720,
+ "steps": 40,
+ "params_non_embedding": 332448,
+ "params_total": 1118880,
+ "flops_per_token": 7598016.0,
+ "params_measured": {
+  "total": 1118880,
+  "embedding": 786432,
+  "non_embedding": 332448
+ },
+ "micro_batch": 64,
+ "grad_accum": 1,
+ "peak_lr": 0.003,
+ "warmup_steps": 4,
+ "tokens_seen": 1310720,
+ "flops_actual": 9958871531520.0,
+ "epochs": 0.001775113669904674,
+ "final_val_loss": 7.12204,
+ "final_bpb": 2.89725,
+ "curve": [
+  {
+   "step": 5,
+   "tokens": 163840,
+   "flops": 1244858941440.0,
+   "train_loss": 8.9575
+  },
+  {
+   "step": 10,
+   "tokens": 327680,
+   "flops": 2489717882880.0,
+   "train_loss": 8.7336
+  },
+  {
+   "step": 15,
+   "tokens": 491520,
+   "flops": 3734576824320.0,
+   "train_loss": 8.4627
+  },
+  {
+   "step": 20,
+   "tokens": 655360,
+   "flops": 4979435765760.0,
+   "train_loss": 8.2085
+  },
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 6224294707200.0,
+   "train_loss": 7.9909
+  },
+  {
+   "step": 30,
+   "tokens": 983040,
+   "flops": 7469153648640.0,
+   "train_loss": 7.8048
+  },
+  {
+   "step": 35,
+   "tokens": 1146880,
+   "flops": 8714012590080.0,
+   "train_loss": 7.6523
+  },
+  {
+   "step": 40,
+   "tokens": 1310720,
+   "flops": 9958871531520.0,
+   "train_loss": 7.5294
+  }
+ ],
+ "evals": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 6224294707200.0,
+   "val_loss": 7.2093
+  },
+  {
+   "step": 40,
+   "tokens": 1310720,
+   "flops": 9958871531520.0,
+   "val_loss": 7.122
+  }
+ ],
+ "seconds": 5.2,
+ "tokens_per_second": 250041,
+ "achieved_tflops": 1.9,
+ "device": "Tesla T4",
+ "samples": [
+  {
+   "prompt": "O Brasil é",
+   "text": ", de de de de de, que de a a a é\n a do de e,,,,, que. na para naas, de de de,, a) na de, a,, a,, em. de um a ( de de com, que da- em"
+  },
+  {
+   "prompt": "A teoria da relatividade",
+   "text": "na ele e a na a seu o dos mais uma à como a de oar de da por de. (\n \n,, o, e,, e de de da a de. ( do, uma, aer em de ( do o que que deas, e de de o"
+  },
+  {
+   "prompt": "Ouro Preto é uma cidade",
+   "text": ")).\n ei da oer a de de de que de que as por os (se, dos, de e.. do o de de, de a em. a o- de o para de dear, da do do de e do e doa. de de-"
+  },
+  {
+   "prompt": "Em 1969, o homem",
+   "text": ", um a a dos em de as da e a a de se seu,s de do,, da.,, des o de)ou naaras da, em, o a de que e. da, de, ( em, de em um, da a-, na"
+  },
+  {
+   "prompt": "A inteligência artificial",
+   "text": ",, por-\n \n\n\n\n de a como de a o sua e, o a e a a a de,es que, dos de os de de e,e e,, do com a na do que por a, de de na de\n de, de a em de"
+  }
+ ]
+}

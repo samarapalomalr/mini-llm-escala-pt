@@ -1,0 +1,431 @@
+{
+ "run_id": "C1e15_s",
+ "shape": {
+  "name": "s",
+  "d_model": 256,
+  "n_layer": 5,
+  "n_head": 4
+ },
+ "compute": 1000000000000000.0,
+ "tokens": 24620567,
+ "steps": 751,
+ "params_non_embedding": 4016896,
+ "params_total": 6114048,
+ "flops_per_token": 40616448.0,
+ "params_measured": {
+  "total": 6114048,
+  "embedding": 2097152,
+  "non_embedding": 4016896
+ },
+ "micro_batch": 64,
+ "grad_accum": 1,
+ "peak_lr": 0.002121320343559643,
+ "warmup_steps": 50,
+ "tokens_seen": 24608768,
+ "flops_actual": 999520745816064.0,
+ "epochs": 0.03332775915246026,
+ "final_val_loss": 3.97585,
+ "final_bpb": 1.61738,
+ "curve": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 33272994201600.0,
+   "train_loss": 8.2127
+  },
+  {
+   "step": 50,
+   "tokens": 1638400,
+   "flops": 66545988403200.0,
+   "train_loss": 7.3011
+  },
+  {
+   "step": 75,
+   "tokens": 2457600,
+   "flops": 99818982604800.0,
+   "train_loss": 6.6956
+  },
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "flops": 133091976806400.0,
+   "train_loss": 6.2255
+  },
+  {
+   "step": 125,
+   "tokens": 4096000,
+   "flops": 166364971008000.0,
+   "train_loss": 5.8438
+  },
+  {
+   "step": 150,
+   "tokens": 4915200,
+   "flops": 199637965209600.0,
+   "train_loss": 5.5536
+  },
+  {
+   "step": 175,
+   "tokens": 5734400,
+   "flops": 232910959411200.0,
+   "train_loss": 5.3626
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "flops": 266183953612800.0,
+   "train_loss": 5.18
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 299456947814400.0,
+   "train_loss": 5.0172
+  },
+  {
+   "step": 250,
+   "tokens": 8192000,
+   "flops": 332729942016000.0,
+   "train_loss": 4.8811
+  },
+  {
+   "step": 275,
+   "tokens": 9011200,
+   "flops": 366002936217600.0,
+   "train_loss": 4.7731
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "flops": 399275930419200.0,
+   "train_loss": 4.6829
+  },
+  {
+   "step": 325,
+   "tokens": 10649600,
+   "flops": 432548924620800.0,
+   "train_loss": 4.5875
+  },
+  {
+   "step": 350,
+   "tokens": 11468800,
+   "flops": 465821918822400.0,
+   "train_loss": 4.5323
+  },
+  {
+   "step": 375,
+   "tokens": 12288000,
+   "flops": 499094913024000.0,
+   "train_loss": 4.4403
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "flops": 532367907225600.0,
+   "train_loss": 4.3514
+  },
+  {
+   "step": 425,
+   "tokens": 13926400,
+   "flops": 565640901427200.0,
+   "train_loss": 4.3353
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 598913895628800.0,
+   "train_loss": 4.2849
+  },
+  {
+   "step": 475,
+   "tokens": 15564800,
+   "flops": 632186889830400.0,
+   "train_loss": 4.2386
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "flops": 665459884032000.0,
+   "train_loss": 4.1842
+  },
+  {
+   "step": 525,
+   "tokens": 17203200,
+   "flops": 698732878233600.0,
+   "train_loss": 4.1588
+  },
+  {
+   "step": 550,
+   "tokens": 18022400,
+   "flops": 732005872435200.0,
+   "train_loss": 4.1227
+  },
+  {
+   "step": 575,
+   "tokens": 18841600,
+   "flops": 765278866636800.0,
+   "train_loss": 4.0593
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "flops": 798551860838400.0,
+   "train_loss": 4.0278
+  },
+  {
+   "step": 625,
+   "tokens": 20480000,
+   "flops": 831824855040000.0,
+   "train_loss": 4.0308
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 865097849241600.0,
+   "train_loss": 4.003
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 898370843443200.0,
+   "train_loss": 3.9615
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "flops": 931643837644800.0,
+   "train_loss": 3.9345
+  },
+  {
+   "step": 725,
+   "tokens": 23756800,
+   "flops": 964916831846400.0,
+   "train_loss": 3.9214
+  },
+  {
+   "step": 750,
+   "tokens": 24576000,
+   "flops": 998189826048000.0,
+   "train_loss": 3.9119
+  },
+  {
+   "step": 751,
+   "tokens": 24608768,
+   "flops": 999520745816064.0,
+   "train_loss": 3.9117
+  }
+ ],
+ "evals": [
+  {
+   "step": 25,
+   "tokens": 819200,
+   "flops": 33272994201600.0,
+   "val_loss": 7.2716
+  },
+  {
+   "step": 50,
+   "tokens": 1638400,
+   "flops": 66545988403200.0,
+   "val_loss": 6.8004
+  },
+  {
+   "step": 75,
+   "tokens": 2457600,
+   "flops": 99818982604800.0,
+   "val_loss": 6.3482
+  },
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "flops": 133091976806400.0,
+   "val_loss": 5.9671
+  },
+  {
+   "step": 125,
+   "tokens": 4096000,
+   "flops": 166364971008000.0,
+   "val_loss": 5.717
+  },
+  {
+   "step": 150,
+   "tokens": 4915200,
+   "flops": 199637965209600.0,
+   "val_loss": 5.4874
+  },
+  {
+   "step": 175,
+   "tokens": 5734400,
+   "flops": 232910959411200.0,
+   "val_loss": 5.2965
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "flops": 266183953612800.0,
+   "val_loss": 5.1454
+  },
+  {
+   "step": 225,
+   "tokens": 7372800,
+   "flops": 299456947814400.0,
+   "val_loss": 4.9918
+  },
+  {
+   "step": 250,
+   "tokens": 8192000,
+   "flops": 332729942016000.0,
+   "val_loss": 4.8789
+  },
+  {
+   "step": 275,
+   "tokens": 9011200,
+   "flops": 366002936217600.0,
+   "val_loss": 4.7782
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "flops": 399275930419200.0,
+   "val_loss": 4.6838
+  },
+  {
+   "step": 325,
+   "tokens": 10649600,
+   "flops": 432548924620800.0,
+   "val_loss": 4.6072
+  },
+  {
+   "step": 350,
+   "tokens": 11468800,
+   "flops": 465821918822400.0,
+   "val_loss": 4.5365
+  },
+  {
+   "step": 375,
+   "tokens": 12288000,
+   "flops": 499094913024000.0,
+   "val_loss": 4.4754
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "flops": 532367907225600.0,
+   "val_loss": 4.4183
+  },
+  {
+   "step": 425,
+   "tokens": 13926400,
+   "flops": 565640901427200.0,
+   "val_loss": 4.3718
+  },
+  {
+   "step": 450,
+   "tokens": 14745600,
+   "flops": 598913895628800.0,
+   "val_loss": 4.3354
+  },
+  {
+   "step": 475,
+   "tokens": 15564800,
+   "flops": 632186889830400.0,
+   "val_loss": 4.2864
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "flops": 665459884032000.0,
+   "val_loss": 4.2402
+  },
+  {
+   "step": 525,
+   "tokens": 17203200,
+   "flops": 698732878233600.0,
+   "val_loss": 4.2018
+  },
+  {
+   "step": 550,
+   "tokens": 18022400,
+   "flops": 732005872435200.0,
+   "val_loss": 4.1725
+  },
+  {
+   "step": 575,
+   "tokens": 18841600,
+   "flops": 765278866636800.0,
+   "val_loss": 4.1402
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "flops": 798551860838400.0,
+   "val_loss": 4.1071
+  },
+  {
+   "step": 625,
+   "tokens": 20480000,
+   "flops": 831824855040000.0,
+   "val_loss": 4.081
+  },
+  {
+   "step": 650,
+   "tokens": 21299200,
+   "flops": 865097849241600.0,
+   "val_loss": 4.0588
+  },
+  {
+   "step": 675,
+   "tokens": 22118400,
+   "flops": 898370843443200.0,
+   "val_loss": 4.0376
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "flops": 931643837644800.0,
+   "val_loss": 4.0196
+  },
+  {
+   "step": 725,
+   "tokens": 23756800,
+   "flops": 964916831846400.0,
+   "val_loss": 4.0074
+  },
+  {
+   "step": 750,
+   "tokens": 24576000,
+   "flops": 998189826048000.0,
+   "val_loss": 3.9915
+  },
+  {
+   "step": 751,
+   "tokens": 24608768,
+   "flops": 999520745816064.0,
+   "val_loss": 3.9758
+  }
+ ],
+ "seconds": 182.9,
+ "tokens_per_second": 134573,
+ "achieved_tflops": 5.47,
+ "device": "Tesla T4",
+ "samples": [
+  {
+   "prompt": "O Brasil é",
+   "text": "um tipo de flege, que é um gênero de peixe, uma espécie de gênero marcânica, pertencente a família das florestas búlgarga (França).\n\nReferências \n SIL: WIA: Report of the Prospects of Life and Disco"
+  },
+  {
+   "prompt": "A teoria da relatividade",
+   "text": "científica"
+  },
+  {
+   "prompt": "Ouro Preto é uma cidade",
+   "text": "e uma única vila local. A família foi fundada em 1818 pelo seu pai.\n\nA cidade foi construída no Rio de Janeiro e foi criado em 1897, e a última denominação do concelho de Quantar, onde se tornou o principal centro de vínculos de Ponta São"
+  },
+  {
+   "prompt": "Em 1969, o homem",
+   "text": "que ele teria sido um dos maiores cronéis de três de ascendência. Ele também participou no Festival Eurovisão da Canção de Londres e o Festival de Cinema de Portugal em Londres, Inglaterra. Posteriormente, foi o diretor da Universidade da Califórnia. A série foi interpretada por John D. Johnny ("
+  },
+  {
+   "prompt": "A inteligência artificial",
+   "text": ", a ideia de uma resposta da sua linguagem da obra se refere ao fato de que, também, este último, o homem de uma pessoa teatral, não é o fato de que o que se envolve, o povo (munição ou ação da palavra).\n\nA tra"
+  }
+ ]
+}

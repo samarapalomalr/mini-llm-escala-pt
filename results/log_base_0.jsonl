@@ -1,0 +1,8 @@
+{"run_id": "C1e15_s", "ok": true, "val_loss": 3.97585, "minutes": 3.1}
+{"run_id": "C3e15_xxs", "ok": true, "val_loss": 3.49267, "minutes": 14.9}
+{"run_id": "C3e15_s", "ok": true, "val_loss": 3.32902, "minutes": 9.1}
+{"run_id": "C3e15_m", "ok": true, "val_loss": 3.75487, "minutes": 7.6}
+{"run_id": "C1e16_m", "ok": true, "val_loss": 3.09728, "minutes": 24.5}
+{"run_id": "C3e16_s", "ok": true, "val_loss": 2.99041, "minutes": 90.0}
+{"run_id": "C3e16_m", "ok": true, "val_loss": 2.84809, "minutes": 72.4}
+{"run_id": "C3e16_l", "ok": true, "val_loss": 2.98524, "minutes": 54.2}
